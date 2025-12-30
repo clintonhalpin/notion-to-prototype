@@ -1,0 +1,39 @@
+{
+  "name": "notion-to-prototype-useworkflow",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:tmux": "tmux new-session -d -s notion-workflow 'npm run dev' && tmux attach -t notion-workflow",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "tunnel": "npx localtunnel -p=3000",
+    "check-schema": "export $(grep -v '^#' .env.local | xargs) && npx tsx scripts/check-database-schema.ts",
+    "update-schema": "export $(grep -v '^#' .env.local | xargs) && npx tsx scripts/update-database-schema.ts",
+    "create-test-page": "export $(grep -v '^#' .env.local | xargs) && npx tsx scripts/create-test-page.ts",
+    "test-blob": "export $(grep -v '^#' .env.local | xargs) && npx tsx scripts/test-blob.ts",
+    "test-prototype": "npx tsx scripts/test-prototype-generation.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "@notionhq/client": "^5.4.0",
+    "@vercel/blob": "^2.0.0",
+    "next": "16.0.8",
+    "openai": "^6.9.1",
+    "react": "19.2.1",
+    "react-dom": "19.2.1",
+    "workflow": "4.0.1-beta.21"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^17.2.3",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.8",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
